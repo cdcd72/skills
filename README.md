@@ -32,6 +32,9 @@
 # 列出本儲存庫提供哪些技能
 npx skills add cdcd72/skills --list
 
+# 互動式選擇要安裝的技能
+npx skills add cdcd72/skills
+
 # 安裝指定技能（可重複 --skill 安裝多個）
 npx skills add cdcd72/skills --skill commit --skill simple-sdd
 
