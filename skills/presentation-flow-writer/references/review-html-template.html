@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{主題}｜簡報流程確認版</title>
+<meta name="description" content="{主題} 的簡報流程客戶確認版：主軸、節奏、逐頁畫面安排與確認欄。">
+<style>
+  :root {
+    /* 字體堆疊統一在這裡定義，全檔一律用 var()，不要在個別規則裡直接寫字體名稱 */
+    --font-sans: 'Segoe UI Semibold', 'Microsoft JhengHei', 'Bahnschrift', system-ui, sans-serif;
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Microsoft JhengHei', 'Noto Serif TC', serif;
+    --font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Microsoft JhengHei', ui-monospace, monospace;
+
+    --bg: #F2F3F1;
+    --surface: #FFFFFF;
+    --surface-well: #E7E9E5;
+    --border: rgba(23, 27, 33, 0.15);
+    --border-strong: rgba(23, 27, 33, 0.26);
+    --ink: #171B21;
+    --ink-soft: #4C5560;
+    --ink-faint: #838D99;
+    --accent: #C1552A;
+    --accent-ink: #7A3115;
+    --accent2: #1F7A63;
+    --accent2-ink: #144F40;
+    --wf-ink: rgba(23, 27, 33, 0.22);
+    --wf-ink-strong: rgba(23, 27, 33, 0.38);
+
+    --tb-bg: #123152;
+    --tb-bg-2: #0D2440;
+    --tb-ink: #F3F7FC;
+    --tb-ink-soft: #A9C3DE;
+    --tb-accent: #F3A85E;
+    --tb-line: rgba(255, 255, 255, 0.16);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101317;
+      --surface: #191D23;
+      --surface-well: #21262E;
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --ink: #ECEEF1;
+      --ink-soft: #A9B0BA;
+      --ink-faint: #6D7681;
+      --accent: #E88950;
+      --accent-ink: #FBD8BE;
+      --accent2: #57C4A6;
+      --accent2-ink: #CFF1E7;
+      --wf-ink: rgba(255, 255, 255, 0.20);
+      --wf-ink-strong: rgba(255, 255, 255, 0.34);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #101317;
+    --surface: #191D23;
+    --surface-well: #21262E;
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --ink: #ECEEF1;
+    --ink-soft: #A9B0BA;
+    --ink-faint: #6D7681;
+    --accent: #E88950;
+    --accent-ink: #FBD8BE;
+    --accent2: #57C4A6;
+    --accent2-ink: #CFF1E7;
+    --wf-ink: rgba(255, 255, 255, 0.20);
+    --wf-ink-strong: rgba(255, 255, 255, 0.34);
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: var(--font-serif);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet { max-width: 960px; margin: 0 auto; padding: 40px 24px 96px; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .mono, code.inline {
+    font-family: var(--font-mono);
+  }
+
+  code.inline {
+    background: var(--surface-well);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 0.86em;
+    color: var(--ink);
+  }
+
+  /* ---------- 標題區 ---------- */
+  .titleblock { background: var(--tb-bg); border-radius: 4px; overflow: hidden; position: relative; }
+  .titleblock::before, .titleblock::after {
+    content: ""; position: absolute; width: 14px; height: 14px;
+    border: 1.5px solid var(--tb-accent); opacity: 0.85;
+  }
+  .titleblock::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .titleblock::after { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+  .titleblock-main { padding: 40px 34px 30px; }
+  .titleblock-main h1 { margin: 12px 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; color: var(--tb-ink); }
+  .titleblock-sub { color: var(--tb-ink-soft); font-size: 1.02rem; max-width: 58ch; margin: 0; }
+  .titleblock .eyebrow { color: var(--tb-accent); }
+  .titleblock-fields {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--tb-line); background: var(--tb-bg-2);
+  }
+  .field { padding: 14px 20px; border-right: 1px solid var(--tb-line); }
+  .field:last-child { border-right: none; }
+  .field-label {
+    font-family: var(--font-sans);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--tb-ink-soft); margin-bottom: 4px;
+  }
+  .field-value { font-family: var(--font-mono); font-size: 0.85rem; color: var(--tb-ink); }
+
+  /* ---------- 區塊 ---------- */
+  section { margin-top: 56px; }
+  section > .eyebrow { display: block; margin-bottom: 10px; }
+  section > h2 { font-size: 1.45rem; margin: 0 0 16px; }
+  .lede { color: var(--ink-soft); max-width: 66ch; font-size: 1.02rem; }
+
+  /* ---------- 主軸句與思維轉變 ---------- */
+  .thesis {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 4px;
+    padding: 22px 26px;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .shift { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+  .shift-card {
+    flex: 1 1 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 18px;
+  }
+  .shift-card .shift-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); display: block; margin-bottom: 4px;
+  }
+  .shift-card.after { border-color: color-mix(in srgb, var(--accent2) 50%, var(--border)); }
+  .shift-card.after .shift-label { color: var(--accent2-ink); }
+  .shift-arrow { color: var(--accent); font-size: 1.4rem; flex: none; }
+
+  /* ---------- 節奏時間軸 ---------- */
+  .timeline { display: flex; margin-top: 22px; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+  .tl-seg { padding: 14px 16px; border-right: 1px solid var(--border); background: var(--surface); min-width: 0; }
+  .tl-seg:last-child { border-right: none; }
+  .tl-seg:nth-child(odd) { background: var(--surface-well); }
+  .tl-time {
+    font-family: var(--font-mono);
+    font-size: 0.74rem; color: var(--accent); font-weight: 700;
+  }
+  .tl-seg h3 { font-size: 0.95rem; margin: 6px 0 4px; line-height: 1.35; }
+  .tl-seg p { margin: 0; font-size: 0.83rem; color: var(--ink-soft); }
+  .tl-pages {
+    display: inline-block; margin-top: 8px;
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--ink-soft); border: 1px solid var(--border); border-radius: 3px; padding: 2px 6px;
+  }
+
+  /* ---------- 原則 / 避免 ---------- */
+  .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+  .rule-col { border: 1px solid var(--border); border-radius: 4px; background: var(--surface); overflow: hidden; }
+  .rule-head {
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+  }
+  .rule-col.keep .rule-head { color: var(--accent2-ink); background: color-mix(in srgb, var(--accent2) 18%, var(--surface)); }
+  .rule-col.avoid .rule-head { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+  .rule-col ul { margin: 0; padding: 14px 16px 16px 32px; font-size: 0.9rem; color: var(--ink-soft); }
+  .rule-col li { margin-bottom: 8px; }
+
+  /* ---------- 逐頁卡片 ---------- */
+  .pages-toolbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .toggle-all {
+    font-family: var(--font-sans);
+    font-size: 0.8rem; color: var(--ink-soft);
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 4px; padding: 6px 12px; cursor: pointer;
+  }
+  .toggle-all:hover { color: var(--ink); border-color: var(--ink-faint); }
+
+  .page-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 18px;
+  }
+
+  .page-head {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    padding: 14px 20px;
+    background: var(--surface-well);
+    border-bottom: 1px solid var(--border);
+  }
+  .page-no {
+    font-family: var(--font-mono);
+    font-size: 0.78rem; font-weight: 700; color: var(--accent);
+  }
+  .page-head h3 { margin: 0; font-size: 1.05rem; }
+
+  .page-body { display: grid; grid-template-columns: 264px 1fr; gap: 22px; padding: 20px; align-items: start; }
+
+  .page-fields { display: grid; gap: 12px; }
+  .pf { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; }
+  .pf-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent2-ink);
+    background: color-mix(in srgb, var(--accent2) 18%, transparent);
+    border-radius: 3px; padding: 3px 6px; height: fit-content; white-space: nowrap; text-align: center;
+  }
+  .pf p, .pf ul { margin: 0; font-size: 0.93rem; }
+  .pf ul { padding-left: 1.1em; }
+  .pf li { margin-bottom: 4px; }
+  .pf-key p { font-size: 1rem; font-weight: 600; color: var(--ink); }
+
+  details.page-extra { margin-top: 4px; }
+  details.page-extra summary {
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.8rem; color: var(--ink-faint); list-style: none;
+    padding: 4px 0;
+  }
+  details.page-extra summary::-webkit-details-marker { display: none; }
+  details.page-extra summary::before { content: "▸ "; color: var(--accent); }
+  details.page-extra[open] summary::before { content: "▾ "; }
+  details.page-extra summary:hover { color: var(--ink-soft); }
+  details.page-extra .extra-body {
+    border-left: 2px solid var(--border);
+    padding: 4px 0 4px 14px;
+    margin: 4px 0 0 4px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  details.page-extra .extra-body p { margin: 0 0 8px; }
+  details.page-extra .extra-body p:last-child { margin-bottom: 0; }
+
+  /* ---------- 每頁確認列 ---------- */
+  .confirm-row {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 12px 20px;
+    border-top: 1px dashed var(--border-strong);
+    background: var(--surface-well);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .confirm-opt { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .confirm-opt input { width: 15px; height: 15px; accent-color: var(--accent2); cursor: pointer; margin: 0; }
+  .confirm-opt.adjust input { accent-color: var(--accent); }
+  .confirm-note { flex: 1 1 240px; display: flex; align-items: baseline; gap: 8px; min-width: 200px; }
+  .confirm-note span { flex: none; }
+  /* 多行且會自動長高——單行 input 在存成 PDF 時會把超出寬度的意見裁掉 */
+  .confirm-note textarea {
+    flex: 1; min-width: 120px;
+    border: none; border-bottom: 1px solid var(--border-strong);
+    background: transparent; color: var(--ink);
+    font-family: inherit; font-size: 0.85rem; line-height: 1.6;
+    padding: 2px 4px; resize: none; overflow: hidden;
+  }
+  .confirm-note textarea:focus { outline: none; border-bottom-color: var(--accent); }
+
+  /* ---------- 版型示意縮圖 ---------- */
+  .wf-wrap { position: sticky; top: 20px; }
+  .wf {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--surface-well);
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .wf-caption {
+    margin-top: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+  .wf-box { flex: 1; border: 1px solid var(--wf-ink-strong); border-radius: 3px; padding: 8px; display: flex; flex-direction: column; gap: 5px; justify-content: center; min-width: 0; }
+  .wf-bar { height: 7px; border-radius: 2px; background: var(--wf-ink); }
+  .wf-bar.strong { background: var(--wf-ink-strong); }
+  .wf-bar.w40 { width: 40%; } .wf-bar.w55 { width: 55%; } .wf-bar.w70 { width: 70%; } .wf-bar.w85 { width: 85%; }
+  .wf-arrow { align-self: center; color: var(--wf-ink-strong); font-size: 0.8rem; flex: none; }
+
+  /* 型 1：大字金句 */
+  .wf.wf-hero { flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .wf.wf-hero .wf-bar { width: 76%; height: 14px; background: var(--wf-ink-strong); }
+  .wf.wf-hero .wf-bar.sub { width: 44%; height: 6px; background: var(--wf-ink); }
+
+  /* 型 2：左右對比 */
+  .wf.wf-split { align-items: stretch; }
+  .wf.wf-split .wf-divider { width: 1px; background: var(--wf-ink-strong); flex: none; }
+
+  /* 型 3：三欄卡片 */
+  .wf.wf-cards3 { align-items: stretch; }
+
+  /* 型 4：比較表 */
+  .wf.wf-table { flex-direction: column; gap: 4px; justify-content: center; }
+  .wf.wf-table .wf-tr { display: flex; gap: 4px; }
+  .wf.wf-table .wf-td { flex: 1; height: 12px; border: 1px solid var(--wf-ink); border-radius: 2px; }
+  .wf.wf-table .wf-tr.head .wf-td { background: var(--wf-ink-strong); border-color: var(--wf-ink-strong); }
+
+  /* 型 5：流程／因果鏈 */
+  .wf.wf-flow { align-items: center; }
+  .wf.wf-flow .wf-box { flex: 1; height: 56%; }
+
+  /* 型 6：架構堆疊 */
+  .wf.wf-stack { flex-direction: column; justify-content: center; gap: 6px; }
+  .wf.wf-stack .wf-layer { height: 22%; border: 1px solid var(--wf-ink-strong); border-radius: 3px; }
+  .wf.wf-stack .wf-layer.fill { background: var(--wf-ink); }
+
+  /* 型 7：情境示意圖／截圖 */
+  .wf.wf-media { padding: 12px; }
+  .wf.wf-media .wf-frame {
+    flex: 1; border: 1px solid var(--wf-ink-strong); border-radius: 3px;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--wf-ink) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--wf-ink) 50%, transparent calc(50% + 0.5px));
+  }
+
+  /* 型 8：標題＋條列（密度警示型） */
+  .wf.wf-bullets { flex-direction: column; justify-content: center; gap: 7px; }
+  .wf.wf-bullets .wf-bar { width: 100%; }
+  .wf.wf-bullets .wf-bar.title { width: 55%; height: 11px; background: var(--wf-ink-strong); margin-bottom: 4px; }
+  .wf-flag {
+    display: block; margin-top: 4px; text-align: center;
+    font-family: var(--font-sans);
+    font-size: 0.7rem; color: var(--accent-ink);
+  }
+
+  /* ---------- 備用頁 ---------- */
+  .backup-note {
+    background: var(--surface-well);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-top: 18px;
+  }
+  .table-scroll { overflow-x: auto; margin-top: 16px; }
+  table.backup {
+    width: 100%; border-collapse: collapse; font-size: 0.88rem;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  table.backup th, table.backup td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.backup th {
+    font-family: var(--font-sans);
+    font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink-soft);
+    background: var(--surface-well); white-space: nowrap;
+  }
+  table.backup tr:last-child td { border-bottom: none; }
+
+  /* ---------- 總確認清單 ---------- */
+  .checklist { margin-top: 20px; list-style: none; padding: 0; display: grid; gap: 8px; }
+  .checklist li {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 12px 16px; font-size: 0.92rem;
+  }
+  .checklist input { width: 16px; height: 16px; margin: 4px 0 0; accent-color: var(--accent2); flex: none; cursor: pointer; }
+
+  .so-label {
+    font-family: var(--font-sans);
+    font-size: 0.76rem; color: var(--ink-faint); display: block; margin-bottom: 10px;
+  }
+
+  .overall-note { margin-top: 28px; }
+  .overall-note textarea {
+    width: 100%; min-height: 116px;
+    border: 1px solid var(--border-strong); border-radius: 4px;
+    background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 0.95rem; line-height: 1.7;
+    padding: 12px 14px; resize: none; overflow: hidden;
+  }
+  .overall-note textarea:focus { outline: none; border-color: var(--accent); }
+
+  .signoff { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+  .signoff .so-input {
+    width: 100%;
+    border: none; border-bottom: 1px solid var(--border-strong);
+    background: transparent; color: var(--ink);
+    font-family: inherit; font-size: 0.95rem;
+    padding: 6px 4px;
+  }
+  .signoff .so-input:focus { outline: none; border-bottom-color: var(--accent); }
+
+  /* ---------- 存檔動作列 ---------- */
+  .fill-actions {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .btn-primary {
+    font-family: var(--font-sans); font-size: 0.88rem;
+    color: var(--bg); background: var(--accent2);
+    border: 1px solid transparent; border-radius: 4px;
+    padding: 9px 20px; cursor: pointer;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .fill-hint { flex: 1 1 260px; font-size: 0.8rem; color: var(--ink-faint); }
+  .fill-hint .warn { color: var(--accent-ink); font-weight: 700; }
+
+  footer {
+    margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--ink-faint); font-size: 0.82rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* ---------- 響應式 ---------- */
+  @media (max-width: 860px) {
+    .page-body { grid-template-columns: 1fr; }
+    .wf-wrap { position: static; max-width: 360px; }
+    .timeline { flex-direction: column; }
+    .tl-seg { border-right: none; border-bottom: 1px solid var(--border); }
+    .tl-seg:last-child { border-bottom: none; }
+    .rule-grid, .signoff { grid-template-columns: 1fr; }
+    .titleblock-fields { grid-template-columns: 1fr 1fr; }
+    .pf { grid-template-columns: 1fr; gap: 4px; }
+    .pf-label { justify-self: start; }
+  }
+
+  /* ---------- 列印 ---------- */
+  @media print {
+    :root {
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface-well: #F4F5F3;
+      --border: #C9CDD2; --border-strong: #9AA1A9;
+      --ink: #111111; --ink-soft: #3A4048; --ink-faint: #6B727A;
+    }
+    body { background: #FFFFFF; }
+    .sheet { max-width: none; padding: 0; }
+    .toggle-all, .fill-actions { display: none; }
+    /* 標題區改成淺色列印版：瀏覽器預設不印背景，深底白字會變成白紙白字 */
+    .titleblock {
+      --tb-bg: #FFFFFF; --tb-bg-2: #FFFFFF;
+      --tb-ink: #111111; --tb-ink-soft: #3A4048;
+      --tb-accent: #A8461F; --tb-line: #C9CDD2;
+      border: 1px solid #9AA1A9;
+    }
+    /* 縮圖的灰條與勾選狀態是內容不是裝飾，強制印出，不受「背景圖形」開關影響 */
+    .wf, .wf *, input[type="checkbox"] {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    /* 客戶填的內容要完整印進 PDF，不能被裁掉或淡化 */
+    .confirm-note textarea, .overall-note textarea, .signoff .so-input { color: #111111; }
+    /* 按鈕列在列印時隱藏，footer 會貼到簽核欄下方，它的上框線會被誤讀成簽核區的分隔線 */
+    footer { margin-top: 32px; padding-top: 0; border-top: none; }
+    .page-card, .tl-seg, .checklist li, section { break-inside: avoid; }
+    section { margin-top: 28px; }
+    .wf-wrap { position: static; }
+    details.page-extra summary { color: var(--ink-soft); }
+    a[href]::after { content: ""; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============================================================
+       替換規則：
+       1. 所有 {…} 佔位字都要換成流程檔的實際內容。
+       2. 「示範」註解標記的區塊是給你看格式用的，產出實檔時刪掉。
+       3. 內容一律以 .md 流程檔為準，不要在 HTML 裡新增流程檔沒有的資訊。
+       4. 版型示意縮圖的選型與 HTML 片段，見 references/wireframe-types.md。
+       ============================================================ -->
+
+  <div class="titleblock">
+    <div class="titleblock-main">
+      <span class="eyebrow">簡報流程確認版 · Client Review</span>
+      <h1>{主題}</h1>
+      <p class="titleblock-sub">
+        這份文件是簡報的<strong>流程與畫面規劃</strong>，不是最終投影片。
+        請確認敘事主軸、節奏安排與每一頁的呈現方向；確認後才會進入投影片製作。
+      </p>
+    </div>
+    <div class="titleblock-fields">
+      <div class="field">
+        <div class="field-label">分享時長</div>
+        <div class="field-value">{N} 分鐘</div>
+      </div>
+      <div class="field">
+        <div class="field-label">正文頁數</div>
+        <div class="field-value">{M} 頁</div>
+      </div>
+      <div class="field">
+        <div class="field-label">備用頁</div>
+        <div class="field-value">{K} 頁（不製作）</div>
+      </div>
+      <div class="field">
+        <div class="field-label">版本</div>
+        <div class="field-value">{YYYY-MM-DD}</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <span class="eyebrow">01 · 這場簡報要達成什麼</span>
+    <h2>核心敘事</h2>
+    <p class="thesis">{一句話主軸，貫穿全場}</p>
+    <div class="shift">
+      <div class="shift-card before">
+        <span class="shift-label">聽眾現在的想法</span>
+        {原本的想法}
+      </div>
+      <span class="shift-arrow">→</span>
+      <div class="shift-card after">
+        <span class="shift-label">聽完之後</span>
+        {希望的想法}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">02 · 節奏與時間分配</span>
+    <h2>整場分成 {N} 段</h2>
+    <p class="lede">各段寬度對應時間佔比，可據此確認節奏是否合理——哪一段講太久、哪一段太趕。</p>
+    <!-- 每段 style="flex: {該段分鐘數}" 讓寬度自動反映時間佔比 -->
+    <div class="timeline">
+      <div class="tl-seg" style="flex: 2">
+        <div class="tl-time">0–2 分</div>
+        <h3>{段落 1 名稱}</h3>
+        <p>{這段要達成什麼}</p>
+        <span class="tl-pages">第 1–2 頁</span>
+      </div>
+      <div class="tl-seg" style="flex: 5">
+        <div class="tl-time">2–7 分</div>
+        <h3>{段落 2 名稱}</h3>
+        <p>{這段要達成什麼}</p>
+        <span class="tl-pages">第 3–6 頁</span>
+      </div>
+      <!-- 依流程檔的段數複製 .tl-seg -->
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">03 · 畫面原則</span>
+    <h2>整份簡報共通的視覺規則</h2>
+    <div class="rule-grid">
+      <div class="rule-col keep">
+        <div class="rule-head">會遵守</div>
+        <ul>
+          <li>{密度原則，例如：每頁只承載一個主要結論}</li>
+          <li>{其他原則}</li>
+        </ul>
+      </div>
+      <div class="rule-col avoid">
+        <div class="rule-head">會避免</div>
+        <ul>
+          <li>{避免事項 1}</li>
+          <li>{避免事項 2}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">04 · 逐頁流程</span>
+    <div class="pages-toolbar">
+      <h2>每一頁要做什麼</h2>
+      <button class="toggle-all" type="button" id="toggleAll">全部展開細節</button>
+    </div>
+    <p class="lede">
+      左側縮圖是<strong>版面結構示意</strong>，只表達「這頁大概怎麼排」，不是實際設計稿。
+      每頁下方可勾選確認或註記需要調整的地方。
+    </p>
+
+    <!-- ▼▼▼ 示範頁卡片（產出實檔時刪除，改成依流程檔逐頁生成） ▼▼▼ -->
+    <div class="page-card">
+      <div class="page-head">
+        <span class="page-no">第 4 頁</span>
+        <h3>名稱與執行檔的差異</h3>
+      </div>
+      <div class="page-body">
+        <div class="wf-wrap">
+          <div class="wf wf-split">
+            <div class="wf-box">
+              <div class="wf-bar strong w70"></div>
+              <div class="wf-bar w85"></div>
+            </div>
+            <div class="wf-divider"></div>
+            <div class="wf-box">
+              <div class="wf-bar strong w70"></div>
+              <div class="wf-bar w85"></div>
+            </div>
+          </div>
+          <div class="wf-caption">左右對比卡片</div>
+        </div>
+        <div class="page-fields">
+          <div class="pf">
+            <span class="pf-label">目的</span>
+            <p>從最表層、最容易觀察到的差異切入，讓聽眾有具體的辨識依據。</p>
+          </div>
+          <div class="pf pf-key">
+            <span class="pf-label">核心訊息</span>
+            <p><code class="inline">powershell.exe</code> 是舊版執行檔，<code class="inline">pwsh.exe</code> 是新版執行檔。</p>
+          </div>
+          <div class="pf">
+            <span class="pf-label">畫面安排</span>
+            <ul>
+              <li>左右對比卡片：左邊 Windows PowerShell，右邊 PowerShell</li>
+              <li>用圖示區分兩者，避免純文字對照</li>
+            </ul>
+          </div>
+          <details class="page-extra">
+            <summary>講者重點與素材來源</summary>
+            <div class="extra-body">
+              <p><strong>講者重點：</strong>這是現場最快分辨自己正在用哪個版本的方法之一。</p>
+              <p><strong>可引用素材：</strong>可參考文章「名稱上的差異」段落。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <label class="confirm-opt"><input type="checkbox"> 確認</label>
+        <label class="confirm-opt adjust"><input type="checkbox"> 需調整</label>
+        <span class="confirm-note"><span>意見：</span><textarea rows="1" aria-label="第 4 頁意見"></textarea></span>
+      </div>
+    </div>
+    <!-- ▲▲▲ 示範頁卡片結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 空白頁卡片範本：每一頁複製一份 ▼▼▼ -->
+    <div class="page-card">
+      <div class="page-head">
+        <span class="page-no">第 {N} 頁</span>
+        <h3>{頁面標題}</h3>
+      </div>
+      <div class="page-body">
+        <div class="wf-wrap">
+          <!-- 依 references/wireframe-types.md 選型並貼上對應片段 -->
+          <div class="wf wf-hero">
+            <div class="wf-bar"></div>
+            <div class="wf-bar sub"></div>
+          </div>
+          <div class="wf-caption">{版型名稱}</div>
+        </div>
+        <div class="page-fields">
+          <div class="pf">
+            <span class="pf-label">目的</span>
+            <p>{這頁為什麼存在}</p>
+          </div>
+          <!-- 沒有核心訊息的資訊型／過場頁，整個 .pf-key 區塊刪掉 -->
+          <div class="pf pf-key">
+            <span class="pf-label">核心訊息</span>
+            <p>{一句話結論}</p>
+          </div>
+          <div class="pf">
+            <span class="pf-label">畫面安排</span>
+            <ul>
+              <li>{結構方向}</li>
+            </ul>
+          </div>
+          <details class="page-extra">
+            <summary>講者重點與素材來源</summary>
+            <div class="extra-body">
+              <p><strong>講者重點：</strong>{給人看的提示}</p>
+              <p><strong>可引用素材：</strong>{素材來源；流程檔寫「無」就照寫「無」}</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <label class="confirm-opt"><input type="checkbox"> 確認</label>
+        <label class="confirm-opt adjust"><input type="checkbox"> 需調整</label>
+        <span class="confirm-note"><span>意見：</span><textarea rows="1" aria-label="第 {N} 頁意見"></textarea></span>
+      </div>
+    </div>
+    <!-- ▲▲▲ 空白頁卡片範本結束 ▲▲▲ -->
+
+  </section>
+
+  <!-- 流程檔沒有備用頁時，整個 section 刪掉，並把標題區的「備用頁」欄位改成「—」 -->
+  <section>
+    <span class="eyebrow">05 · 備用頁</span>
+    <h2>現場 QA 用的口袋內容</h2>
+    <div class="backup-note">
+      這一區<strong>不會做成投影片</strong>，是講者現場遇到相關提問時的導航清單；
+      是否要另外把內容做出來，會另行確認。
+    </div>
+    <div class="table-scroll">
+      <table class="backup">
+        <thead>
+          <tr>
+            <th>備用頁</th><th>標題</th><th>對應正文頁</th><th>觸發情境</th><th>優先權重</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td><td>{標題}</td><td>第 {N} 頁</td><td>{什麼提問會觸發這頁}</td><td>{高/中/低}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">06 · 請確認</span>
+    <h2>整體確認項目</h2>
+    <p class="lede">逐頁意見之外，以下四項是最需要先拍板的方向性決定——一旦開始製作投影片，改動成本會明顯提高。</p>
+    <ul class="checklist">
+      <li><input type="checkbox" id="ck1"><label for="ck1">核心敘事主軸正確，聽眾的思維轉變是我們要的</label></li>
+      <li><input type="checkbox" id="ck2"><label for="ck2">節奏與時間分配合理，沒有哪一段明顯過長或過短</label></li>
+      <li><input type="checkbox" id="ck3"><label for="ck3">總頁數與逐頁順序沒有問題</label></li>
+      <li><input type="checkbox" id="ck4"><label for="ck4">視覺風格方向（{整體風格一句話}）可以接受</label></li>
+    </ul>
+    <div class="overall-note">
+      <span class="so-label">整體意見（選填）</span>
+      <textarea aria-label="整體意見" placeholder="針對整份流程的想法都可以寫在這裡，例如：節奏偏快、想多一頁實際案例、風格希望再保守一些。"></textarea>
+    </div>
+    <div class="signoff">
+      <div class="so">
+        <span class="so-label">確認人／單位</span>
+        <input type="text" class="so-input" aria-label="確認人／單位">
+      </div>
+      <div class="so">
+        <span class="so-label">確認日期</span>
+        <input type="text" class="so-input" aria-label="確認日期" placeholder="YYYY-MM-DD">
+      </div>
+    </div>
+    <div class="fill-actions">
+      <button type="button" class="btn-primary" id="savePdf">另存成 PDF</button>
+      <span class="fill-hint">
+        會開啟列印視窗，「目的地」選「另存為 PDF」即可；勾選與填寫的內容都會一起存進去。
+        <strong class="warn">本頁不會自動儲存，請填完後直接存檔回傳，中途重新整理會清空。</strong>
+      </span>
+    </div>
+  </section>
+
+  <footer>
+    <span>本頁由 <code class="inline">{主題}-簡報流程檔.md</code> 產生，內容以該流程檔為準</span>
+    <span class="mono">presentation-flow-writer</span>
+  </footer>
+
+</div>
+
+<script>
+  // 列印前自動展開所有細節，避免收摺內容漏印
+  addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
+
+  // 一鍵展開／收合所有頁面細節
+  (function () {
+    var btn = document.getElementById('toggleAll');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var all = document.querySelectorAll('details.page-extra');
+      var expand = btn.dataset.state !== 'open';
+      all.forEach(function (d) { d.open = expand; });
+      btn.dataset.state = expand ? 'open' : 'closed';
+      btn.textContent = expand ? '全部收合細節' : '全部展開細節';
+    });
+  })();
+
+  // 意見欄隨輸入自動長高，避免內容超出高度時在 PDF 裡被裁掉
+  (function () {
+    document.querySelectorAll('.confirm-note textarea, .overall-note textarea').forEach(function (t) {
+      var grow = function () {
+        t.style.height = 'auto';
+        t.style.height = t.scrollHeight + 'px';
+      };
+      t.addEventListener('input', grow);
+      grow();
+    });
+  })();
+
+  // 另存成 PDF：交給瀏覽器的列印對話框，使用者在「目的地」選 PDF
+  (function () {
+    var btn = document.getElementById('savePdf');
+    if (!btn) return;
+    btn.addEventListener('click', function () { window.print(); });
+  })();
+</script>
+</body>
+</html>

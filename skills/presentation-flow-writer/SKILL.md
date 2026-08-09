@@ -1,6 +1,6 @@
 ---
 name: presentation-flow-writer
-description: Guides the user through co-authoring a "簡報流程檔" (presentation flow document) — a structured input document written FOR a slide-generation AI agent, not a script or final slide copy. Distilled from a workflow proven to let a slide-generation agent run long sessions without stalling or redoing work. Use when the user wants to plan a talk/deck's narrative before generating slides, asks to design a "簡報流程" / "簡報大綱" / "投影片流程檔", or wants a template for briefing a presentation-generation AI.
+description: Guides the user through co-authoring a "簡報流程檔" (presentation flow document) — a structured input document written FOR a slide-generation AI agent, not a script or final slide copy — then turns it into a client-facing HTML review page. Distilled from a workflow proven to let a slide-generation agent run long sessions without stalling or redoing work. Use when the user wants to plan a talk/deck's narrative before generating slides, asks to design a "簡報流程" / "簡報大綱" / "投影片流程檔", wants a template for briefing a presentation-generation AI, or asks to turn an existing 簡報流程檔 into something a client can review and sign off on ("給客戶看的版本" / "簡報流程確認版" / HTML 確認頁).
 ---
 
 # 簡報流程檔設計顧問
@@ -48,7 +48,14 @@ description: Guides the user through co-authoring a "簡報流程檔" (presentat
 
 ## 輸出格式
 
-走完下面「引導流程」的 Step 1-7 後，把陪使用者填出的內容整理成一份 Markdown 檔案，結構比照 `references/template.md`。檔名建議放在使用者專案的 `docs/` 底下，例如 `docs/{主題}-簡報流程檔.md`。
+這個技能有兩份產出，順序不能顛倒：
+
+| 產出 | 檔名 | 讀者 |
+| --- | --- | --- |
+| 簡報流程檔（主產出，Step 1-7） | `docs/{主題}-簡報流程檔.md` | 簡報生成 AI 代理 |
+| 客戶確認版（Step 8，由 .md 轉出） | `docs/{主題}-簡報流程檔.html` | 客戶／需求方／主管 |
+
+Markdown 結構比照 `references/template.md`。**`.md` 永遠是唯一的內容真實來源**：HTML 只是它的另一種呈現，不新增、不改寫任何實質內容。`.md` 裡還沒定案、標成待確認的東西，HTML 照樣標成待確認，不要自己補一個看起來合理的答案；客戶回饋要改東西時，先改 `.md` 再重產 HTML，不要只改 HTML。
 
 ## 引導流程
 
@@ -113,6 +120,15 @@ description: Guides the user through co-authoring a "簡報流程檔" (presentat
 
 只把這段濃縮文字丟給生成 AI、卻沒附上完整流程檔，等於只給了風格指示，生成 AI 不會知道總共幾頁、每頁該做什麼。
 
+### Step 8｜產出客戶確認版 HTML
+
+`.md` 完成後，用它產一份同名的 `.html`，放在同一個目錄（`docs/{主題}-簡報流程檔.html`）。骨架直接複製 `references/review-html-template.html`，依範本註解逐段填入；逐頁縮圖的選型與片段見 `references/wireframe-types.md`。
+
+範本沒有替你決定的，只有這兩件事：
+
+- **「給簡報生成代理的版面指示」與「交付 Prompt」不放進 HTML**——這兩段是給生成 AI 的，客戶不需要看；只把整體風格濃縮成一句話，填進 06 確認清單的第 4 項。範本裡沒有對應區塊，不要自己補一節。
+- **要改範本的 CSS 前，先讀 `@media print` 區塊的註解**。深底淺字、靠 `background` 畫出來的縮圖、意見欄為什麼是 `textarea` 而不是 `input`，都是踩過的坑，註解就寫在該行旁邊。
+
 ## 品質檢查清單（交付前自我檢查）
 
 - 開頭是否清楚聲明「這不是逐字稿/不是最終文案」？
@@ -123,9 +139,13 @@ description: Guides the user through co-authoring a "簡報流程檔" (presentat
 - 備用頁索引表是否有標註對應正文頁、觸發情境與優先權重，且沒有被誤當成要生成的投影片？備用頁內容要不要生成，是否已經是使用者主動做的選擇，而不是被規則預設略過？
 - 是否有一段收尾 Prompt，並且明確提醒使用者要連同完整流程檔（或其檔案路徑）一起交給生成代理，而不是只丟這段濃縮文字？
 - 全文用詞是否符合台灣慣用繁體中文（見「語言與用詞規範」），沒有混入中國大陸慣用詞或簡體字？
+- 客戶確認版 HTML 是否已產出，且與 `.md` 內容一致（頁數、順序、每頁文字都對得起來，沒有 HTML 自己多長出來的內容）？
+- HTML 是否已清掉範本裡的示範頁卡片與 `{…}` 佔位字？
+- 給生成代理的版面指示與交付 Prompt 是否確實**沒有**出現在 HTML 裡？
 
 ## 使用情境範例
 
 - 使用者說「我下週要分享一個技術主題，幫我規劃簡報流程」→ 從 Step 1 開始逐步引導。
-- 使用者已經有一份雜亂的簡報大綱，要求「幫我整理成流程檔格式」→ 先讀懂既有大綱在講什麼，再用上述七個步驟重新拆解，特別注意原本大綱裡的條列是否需要先收斂出核心訊息。
+- 使用者已經有一份雜亂的簡報大綱，要求「幫我整理成流程檔格式」→ 先讀懂既有大綱在講什麼，再用上述步驟重新拆解，特別注意原本大綱裡的條列是否需要先收斂出核心訊息。
+- 使用者手上已經有寫好的 `{主題}-簡報流程檔.md`，只說「幫我做一份給客戶看的」→ 直接跳到 Step 8，不用重走引導流程；但要先通讀那份 `.md`，發現缺漏（例如有頁面沒填「目的」）時先提出來，不要在 HTML 裡自行補內容。
 - 使用者只想看這個方法論怎麼運作 → 引導他打開 `references/concept-overview.html` 看完整概念說明，或直接用 `references/example-ai-workshop-03.md` 當範例逐段解讀。
