@@ -26,7 +26,7 @@
 
 將本儲存庫的 `skills/` 底下的技能資料夾複製（或以符號連結方式放置）到你所使用的 Agent 讀取技能的路徑下即可。以 Claude Code 為例，可放在個人層級的 `~/.claude/skills/`，或專案層級的 `.claude/skills/`；其他支援 Agent Skills 規範的工具，請依其文件放到對應目錄。之後在對話中符合技能觸發情境時，Agent 會自動載入對應的 `SKILL.md`；部分工具（如 Claude Code）也支援用 `/<skill-name>` 直接指定呼叫。
 
-除了手動複製，也可以使用 [`npx skills`](https://github.com/vercel-labs/skills) 這個 CLI 工具來管理技能：
+除了手動複製，也可以使用 `npx skills` 這個 CLI 工具來管理技能：
 
 ```sh
 # 列出本儲存庫提供哪些技能
@@ -51,7 +51,7 @@ npx skills update
 npx skills remove
 ```
 
-預設會安裝到偵測到的 Agent 設定目錄（如 `.claude/skills/`），也可用 `-a <agent>` 指定目標 Agent、用 `-g` 指定安裝到全域（使用者層級）路徑。詳細用法請參考 [`npx skills` 官方文件](https://github.com/vercel-labs/skills)。
+預設會安裝到偵測到的 Agent 設定目錄（如 `.claude/skills/`），也可用 `-a <agent>` 指定目標 Agent、用 `-g` 指定安裝到全域（使用者層級）路徑。詳細用法請參考[官方文件](https://github.com/vercel-labs/skills)。
 
 ## 如何新增一個技能
 
@@ -60,7 +60,7 @@ npx skills remove
    - `name`：技能的唯一識別名稱（kebab-case）。
    - `description`：一句話說明技能用途，以及 Agent 應該在什麼情境下使用它——這是 Agent 判斷是否載入此技能的依據，務必具體。
 3. 在本文撰寫技能的操作指示（角色定位、適用時機、執行步驟等）。若有需要，可新增 `references/` 資料夾存放範例、範本或知識庫等輔助資源。
-4. 完整的技能格式規範請參考 [Agent Skills Spec](https://agentskills.io/specification)（連結見 [`spec/agent-skills-spec.md`](spec/agent-skills-spec.md)）。
+4. 完整的技能格式規範請參考 [Agent Skills Spec](https://agentskills.io/specification)。
 
 ## 授權
 
