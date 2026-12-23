@@ -12,6 +12,7 @@
 
 | 技能                                                                         | 說明                                                                                                                                                          |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`clean-local-branches`](skills/clean-local-branches/SKILL.md)               | 清理已確認併入主分支的本地 Git 分支，列出上游已消失且合併狀態仍待確認的分支。 |
 | [`commit`](skills/commit/SKILL.md)                                           | 根據目前工作區變更，完成一次符合 Conventional Commits 的 Git 提交（不 push、不建 PR）。                                                                       |
 | [`commit-push`](skills/commit-push/SKILL.md)                                 | 完成 Conventional Commits 提交並推送到遠端（不建 PR）。                                                                                                       |
 | [`commit-push-pr`](skills/commit-push-pr/SKILL.md)                           | 完成提交、推送，並建立 Pull Request，適合交付完整分支變更。                                                                                                   |
