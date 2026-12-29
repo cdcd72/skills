@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{標題}}</title>
+<style>
+:root{--bg:#fff;--fg:#1f2933;--muted:#5b6773;--line:#c5ccd3;--box:#f5f7f9;
+--main:#475569;--ok:#0f766e;--wip:#b45309;--stop:#b42318}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#15191e;--fg:#e6eaee;--muted:#a3adb8;--line:#46505b;--box:#1f252c;
+--main:#a8b5c4;--ok:#4fc4b7;--wip:#eda94f;--stop:#f58a7e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Microsoft JhengHei UI","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px}
+h2{font-size:21px;margin:48px 0 6px}
+h3{font-size:17px;margin:28px 0 4px}
+p{margin:0 0 12px;max-width:46em}
+ul{margin:0 0 12px;padding-left:1.4em;max-width:46em}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:.94em}
+/* 圖表 */
+.defs{position:absolute;width:0;height:0}
+.fig{overflow-x:auto;margin:16px 0}
+.fig svg{display:block;width:100%;min-width:820px;height:auto}
+text{fill:var(--fg);font-size:14px}
+.t{font-weight:700;font-size:15px}.s{fill:var(--muted);font-size:13px}.c{text-anchor:middle}
+.m{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}
+.tm{fill:var(--main)}.to{fill:var(--ok)}.tw{fill:var(--wip)}.tx{fill:var(--stop)}
+/* 節點 */
+.b{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+.b.main{stroke:var(--main);stroke-width:2}.b.ok{stroke:var(--ok);stroke-width:2}.b.wip{stroke:var(--wip)}
+.b.stop{stroke:var(--stop);stroke-dasharray:5 4}
+/* 連線 */
+.l{fill:none;stroke:var(--muted);stroke-width:1.8}
+.l.main{stroke:var(--main);stroke-width:3}.l.ok{stroke:var(--ok);stroke-width:3}.l.wip{stroke:var(--wip);stroke-width:3}
+.l.bad{stroke:var(--stop);stroke-dasharray:5 4}
+.l.sync{stroke-dasharray:7 5;stroke-width:2}
+.rule{stroke:var(--line);stroke-width:1}
+/* 分支圖的 commit 節點 */
+.d{stroke:var(--bg);stroke-width:2}.d.main{fill:var(--main)}.d.ok{fill:var(--ok)}.d.wip{fill:var(--wip)}
+/* 列印與另存 PDF：固定淺色，圖縮到頁寬，避免跨頁切割 */
+@media print{
+@page{margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:none;padding:0}
+.fig{overflow:visible}
+.fig svg{min-width:0;max-height:250mm}
+.fig,tr,li{break-inside:avoid}
+h1,h2,h3,p:has(+ .fig){break-after:avoid}
+}
+</style>
+</head>
+<body>
+<!-- 箭頭定義：整頁共用一份，不可用 display:none 隱藏 -->
+<svg class="defs" aria-hidden="true">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+<marker id="arr-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--stop)"/></marker>
+<marker id="arr-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--main)"/></marker>
+<marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker>
+</defs>
+</svg>
+<main>
+<h1>{{標題}}</h1>
+<p>{{導言：一到兩句說明這頁在講什麼、結論是什麼}}</p>
+
+<!-- 每個章節：h2 → 結論短段落 → 圖或表 → 補充條列。依需要重複 -->
+<h2>{{章節標題}}</h2>
+<p>{{本節結論}}</p>
+<div class="fig">
+{{SVG}}
+</div>
+</main>
+</body>
+</html>

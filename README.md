@@ -1,6 +1,6 @@
 # skills
 
-個人 Agent Skills 集合，收錄一系列可供支援此規範的 AI Agent（如 Claude Code）使用的技能（skill），涵蓋 Git 提交流程、SDD 開發流程、文件共筆、簡報流程設計與提示工程等場景。
+個人 Agent Skills 集合，收錄一系列可供支援此規範的 AI Agent（如 Claude Code）使用的技能（skill），涵蓋 Git 協作、SDD 開發流程、文件共筆、流程圖與簡報設計、工作回報、弱點影響評估及 AI 使用分析等場景。
 
 ## 這是什麼
 
@@ -12,14 +12,19 @@
 
 | 技能                                                                         | 說明                                                                                                                                                          |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`clean-local-branches`](skills/clean-local-branches/SKILL.md)               | 清理已確認併入主分支的本地 Git 分支，列出上游已消失且合併狀態仍待確認的分支。 |
+| [`claude-session-analysis`](skills/claude-session-analysis/SKILL.md)         | 分析本機 Claude Code 對話紀錄，整理 AI 使用習慣、協作盲點與改善建議。                                                                                         |
+| [`clean-local-branches`](skills/clean-local-branches/SKILL.md)               | 清理已確認併入主分支的本地 Git 分支，列出上游已消失且合併狀態仍待確認的分支。                                                                                 |
 | [`commit`](skills/commit/SKILL.md)                                           | 根據目前工作區變更，完成一次符合 Conventional Commits 的 Git 提交（不 push、不建 PR）。                                                                       |
 | [`commit-push`](skills/commit-push/SKILL.md)                                 | 完成 Conventional Commits 提交並推送到遠端（不建 PR）。                                                                                                       |
 | [`commit-push-pr`](skills/commit-push-pr/SKILL.md)                           | 完成提交、推送，並建立 Pull Request，適合交付完整分支變更。                                                                                                   |
+| [`daily-progress-report`](skills/daily-progress-report/SKILL.md)             | 將多個專案的工作紀錄整理成主管可直接閱讀的每日進度回報，涵蓋完成項目、阻礙與已採取的行動。                                                                    |
 | [`doc-coauthoring`](skills/doc-coauthoring/SKILL.md)                         | 引導使用者以結構化流程共筆文件（技術規格、提案、決策文件等）：脈絡蒐集 → 逐節細修 → 讀者測試。                                                                |
+| [`flow-diagram-writer`](skills/flow-diagram-writer/SKILL.md)                 | 將分支策略、橫向流程或跨角色分工整理成單頁 HTML 說明，內嵌 SVG 並支援深色模式。                                                                               |
 | [`gemma4-prompt-engineer`](skills/gemma4-prompt-engineer/SKILL.md)           | 依據 Gemma 4 官方文件與知識庫，協助撰寫、最佳化與診斷 Gemma 4 提示詞（含控制符號、思考模式、多模態順序、工具呼叫格式等）。                                    |
 | [`implementation-orchestrator`](skills/implementation-orchestrator/SKILL.md) | 將工程需求（bug / feature / refactor 等）轉為完整的實作流程：脈絡蒐集、實作計畫、複雜度分派、任務簡報、QA 驗證與交付更新。                                    |
+| [`mend-cve-impact-assessment`](skills/mend-cve-impact-assessment/SKILL.md)   | 根據 Mend 的 CVE 資訊，檢查專案是否使用受影響的 NuGet 或 npm 套件 API，並產出影響評估文件。                                                                   |
 | [`merge-branch`](skills/merge-branch/SKILL.md)                               | 以受控流程將一個本地分支合併到另一個分支：檢查狀態、抓取遠端、分析分歧、合併、依雙方意圖解衝突、跑驗證、回報結果。僅限本地 Git 操作，不處理 PR，不主動 push。 |
+| [`merge-request-writer`](skills/merge-request-writer/SKILL.md)               | 根據目前分支與目標分支的提交和差異，撰寫可貼到 Git 平台的 Merge Request 標題與描述。                                                                          |
 | [`presentation-flow-writer`](skills/presentation-flow-writer/SKILL.md)       | 陪同共筆「簡報流程檔」——一份交給簡報生成 AI 代理使用的結構化輸入文件，而非逐字稿或投影片文案本身。                                                            |
 | [`simple-sdd`](skills/simple-sdd/SKILL.md)                                   | 輕量 SDD（Spec-Driven Development）流程：動手寫程式前先講清楚要做什麼，經確認才實作，一次只做一小步並逐步回報。                                               |
 
