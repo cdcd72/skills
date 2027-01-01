@@ -1,6 +1,6 @@
 # skills
 
-個人 Agent Skills 集合，收錄一系列可供支援此規範的 AI Agent（如 Claude Code）使用的技能（skill），涵蓋 Git 協作、SDD 開發流程、文件共筆、流程圖與簡報設計、工作回報、弱點影響評估及 AI 使用分析等場景。
+個人 Agent Skills 集合，收錄一系列可供支援此規範的 AI Agent（如 Claude Code）使用的技能（skill），涵蓋 Git 協作、SDD 開發流程、文件共筆、流程圖與簡報設計、工作回報、相依套件升級、弱點影響評估及 AI 使用分析等場景。
 
 ## 這是什麼
 
@@ -25,6 +25,7 @@
 | [`mend-cve-impact-assessment`](skills/mend-cve-impact-assessment/SKILL.md)   | 根據 Mend 的 CVE 資訊，檢查專案是否使用受影響的 NuGet 或 npm 套件 API，並產出影響評估文件。                                                                   |
 | [`merge-branch`](skills/merge-branch/SKILL.md)                               | 以受控流程將一個本地分支合併到另一個分支：檢查狀態、抓取遠端、分析分歧、合併、依雙方意圖解衝突、跑驗證、回報結果。僅限本地 Git 操作，不處理 PR，不主動 push。 |
 | [`merge-request-writer`](skills/merge-request-writer/SKILL.md)               | 根據目前分支與目標分支的提交和差異，撰寫可貼到 Git 平台的 Merge Request 標題與描述。                                                                          |
+| [`pnpm-deps-update`](skills/pnpm-deps-update/SKILL.md)                       | 升級 pnpm 專案的相依套件並做安全性審查：驗證、退回不相容版本、處理 pnpm audit 告警並記錄暫緩項目（不 commit、不 push、不建 PR）。                              |
 | [`presentation-flow-writer`](skills/presentation-flow-writer/SKILL.md)       | 陪同共筆「簡報流程檔」——一份交給簡報生成 AI 代理使用的結構化輸入文件，而非逐字稿或投影片文案本身。                                                            |
 | [`simple-sdd`](skills/simple-sdd/SKILL.md)                                   | 輕量 SDD（Spec-Driven Development）流程：動手寫程式前先講清楚要做什麼，經確認才實作，一次只做一小步並逐步回報。                                               |
 
